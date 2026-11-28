@@ -1,0 +1,10 @@
+.git
+venv
+__pycache__
+*.pyc
+tests
+reports
+.pytest_cache
+.coverage
+Jenkinsfile
+README.md
