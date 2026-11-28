@@ -27,6 +27,11 @@ def client():
     with app.test_client() as c:
         yield c
 
+def test_index(client):
+    res = client.get("/")
+    assert res.status_code == 200
+    assert res.get_json() == {"message": "Hello, Jenkins!"}
+
 def test_health(client):
     res = client.get("/health")
     assert res.status_code == 200
