@@ -7,12 +7,15 @@ def greet(name: str = "Jenkins") -> str:
     name = (name or "").strip() or "Jenkins"
     return f"Hello, {name}!"
 
+def add(a: int, b: int) -> int:
+    return a + b
+
 @app.route("/")
 def index():
     return jsonify(message=greet())
 
 def main():
     print(greet())
-    
+
 if __name__ == "__main__":
     main()
