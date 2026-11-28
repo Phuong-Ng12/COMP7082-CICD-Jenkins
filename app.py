@@ -14,6 +14,10 @@ def add(a: int, b: int) -> int:
 def index():
     return jsonify(message=greet())
 
+@app.route("/health")
+def health():
+    return jsonify(status="ok")
+
 def main():
     print(greet())
 

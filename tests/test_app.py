@@ -20,3 +20,14 @@ def test_greet_names(name, expected):
 def test_add():
     assert add(2, 3) == 5
     assert add(-1, 1) == 0
+
+@pytest.fixture
+def client():
+    app.config["TESTING"] = True
+    with app.test_client() as c:
+        yield c
+
+def test_health(client):
+    res = client.get("/health")
+    assert res.status_code == 200
+    assert res.get_json() == {"status": "ok"}
