@@ -9,6 +9,7 @@ def test_greet_default():
     "name, expected",
     [
         ("Phuong", "Hello, Phuong!"),
+        ("Mai", "Hello, Mai!"),
         ("  BCIT  ", "Hello, BCIT!"),
         ("", "Hello, Jenkins!"),
         (None, "Hello, Jenkins!"),
